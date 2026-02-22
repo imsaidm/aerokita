@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroKita — Private & Commercial Aircraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo"><span class="logo-icon">✈️</span><span class="logo-text">Aero<span class="highlight">Kita</span></span></a>
+            <ul class="nav-links">
+                <li><a href="#beranda" class="active">Beranda</a></li>
+                <li><a href="#katalog">Katalog</a></li>
+                <li><a href="#keunggulan">Keunggulan</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="hero" id="beranda">
+        <div class="container hero-content">
+            <span class="hero-badge">🌍 Reach The Sky</span>
+            <h1>Pesawat Eksklusif<br>Untuk Para Visioner</h1>
+            <p>Katalog pesawat terlengkap di Indonesia. Private jet, commercial aircraft, hingga cargo plane.</p>
+            <div class="hero-actions">
+                <a href="#katalog" class="btn btn-primary">Lihat Katalog</a>
+                <a href="#kontak" class="btn btn-outline">Konsultasi</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-number">50+</span><span class="stat-label">Unit Tersedia</span></div>
+                <div class="stat"><span class="stat-number">6</span><span class="stat-label">Manufacturer</span></div>
+                <div class="stat"><span class="stat-number">200+</span><span class="stat-label">Klien Global</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Tipe</label>
+                    <select id="filterType">
+                        <option value="all">Semua Tipe</option>
+                        <option value="private">Private Jet</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="cargo">Cargo</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Harga</label>
+                    <select id="filterPrice">
+                        <option value="all">Semua Harga</option>
+                        <option value="low">< $10 Juta</option>
+                        <option value="mid">$10 - $50 Juta</option>
+                        <option value="high">$50 - $200 Juta</option>
+                        <option value="premium">> $200 Juta</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Manufacturer</label>
+                    <select id="filterBrand">
+                        <option value="all">Semua</option>
+                        <option value="boeing">Boeing</option>
+                        <option value="airbus">Airbus</option>
+                        <option value="cessna">Cessna</option>
+                        <option value="gulfstream">Gulfstream</option>
+                        <option value="bombardier">Bombardier</option>
+                        <option value="embraer">Embraer</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary btn-filter" onclick="filterCards()">🔍 Cari</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="katalog" id="katalog">
+        <div class="container">
+            <div class="section-header"><span class="section-badge">✈️ Katalog</span><h2>Fleet Eksklusif Kami</h2><p>Pesawat pilihan untuk kebutuhan bisnis dan personal Anda</p></div>
+            <div class="card-grid" id="cardGrid">
+                <div class="card" data-type="private" data-price="low" data-brand="cessna">
+                    <div class="card-image" style="background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);"><span class="card-badge">Entry Level</span><div class="card-img-placeholder">🛩️</div></div>
+                    <div class="card-body">
+                        <div class="card-location">📍 Cessna</div>
+                        <h3>Cessna Citation CJ4</h3>
+                        <p class="card-desc">Light jet ideal untuk penerbangan bisnis regional. Efisien dan reliable.</p>
+                        <div class="card-specs"><span>👥 9 Seat</span><span>📏 3,710 km</span><span>💨 Mach 0.77</span></div>
+                        <div class="card-footer"><span class="card-price">$9.7 Juta</span><button class="btn btn-small" onclick="showDetail('Cessna Citation CJ4')">Detail →</button></div>
+                    </div>
+                </div>
+                <div class="card" data-type="private" data-price="mid" data-brand="gulfstream">
+                    <div class="card-image" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);"><span class="card-badge premium">👑 Luxury</span><div class="card-img-placeholder">✈️</div></div>
+                    <div class="card-body">
+                        <div class="card-location">📍 Gulfstream</div>
+                        <h3>Gulfstream G280</h3>
+                        <p class="card-desc">Super mid-size jet dengan cabin terluas di kelasnya. Pure luxury.</p>
+                        <div class="card-specs"><span>👥 10 Seat</span><span>📏 6,667 km</span><span>💨 Mach 0.85</span></div>
+                        <div class="card-footer"><span class="card-price">$25 Juta</span><button class="btn btn-small" onclick="showDetail('Gulfstream G280')">Detail →</button></div>
+                    </div>
+                </div>
+                <div class="card" data-type="private" data-price="high" data-brand="bombardier">
+                    <div class="card-image" style="background: linear-gradient(135deg, #141e30 0%, #243b55 100%);"><span class="card-badge hot">🔥 Hot</span><div class="card-img-placeholder">🛫</div></div>
+                    <div class="card-body">
+                        <div class="card-location">📍 Bombardier</div>
+                        <h3>Bombardier Global 7500</h3>
+                        <p class="card-desc">Ultra-long range jet. Terbang non-stop Jakarta ke New York.</p>
+                        <div class="card-specs"><span>👥 19 Seat</span><span>📏 14,260 km</span><span>💨 Mach 0.925</span></div>
+                        <div class="card-footer"><span class="card-price">$75 Juta</span><button class="btn btn-small" onclick="showDetail('Bombardier Global 7500')">Detail →</button></div>
+                    </div>
+                </div>
+                <div class="card" data-type="commercial" data-price="premium" data-brand="boeing">
+                    <div class="card-image" style="background: linear-gradient(135deg, #0052D4 0%, #4364F7 50%, #6FB1FC 100%);"><span class="card-badge">Flagship</span><div class="card-img-placeholder">🛬</div></div>
+                    <div class="card-body">
+                        <div class="card-location">📍 Boeing</div>
+                        <h3>Boeing 787 Dreamliner</h3>
+                        <p class="card-desc">Wide-body modern dengan efisiensi bahan bakar revolusioner.</p>
+                        <div class="card-specs"><span>👥 296 Seat</span><span>📏 14,140 km</span><span>💨 Mach 0.85</span></div>
+                        <div class="card-footer"><span class="card-price">$248 Juta</span><button class="btn btn-small" onclick="showDetail('Boeing 787 Dreamliner')">Detail →</button></div>
+                    </div>
+                </div>
+                <div class="card" data-type="commercial" data-price="premium" data-brand="airbus">
+                    <div class="card-image" style="background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);"><span class="card-badge premium">👑 Premium</span><div class="card-img-placeholder">🛫</div></div>
+                    <div class="card-body">
+                        <div class="card-location">📍 Airbus</div>
+                        <h3>Airbus A350-1000</h3>
+                        <p class="card-desc">Next-gen widebody. Kabin paling senyap, efisien, dan nyaman.</p>
+                        <div class="card-specs"><span>👥 440 Seat</span><span>📏 16,100 km</span><span>💨 Mach 0.89</span></div>
+                        <div class="card-footer"><span class="card-price">$366 Juta</span><button class="btn btn-small" onclick="showDetail('Airbus A350-1000')">Detail →</button></div>
+                    </div>
+                </div>
+                <div class="card" data-type="cargo" data-price="premium" data-brand="boeing">
+                    <div class="card-image" style="background: linear-gradient(135deg, #3c3b3f 0%, #605c3c 100%);"><span class="card-badge">Cargo King</span><div class="card-img-placeholder">📦</div></div>
+                    <div class="card-body">
+                        <div class="card-location">📍 Boeing</div>
+                        <h3>Boeing 777F Freighter</h3>
+                        <p class="card-desc">Pesawat kargo terbesar dan paling efisien di dunia. 102 ton payload.</p>
+                        <div class="card-specs"><span>📦 102 Ton</span><span>📏 9,200 km</span><span>💨 Mach 0.84</span></div>
+                        <div class="card-footer"><span class="card-price">$352 Juta</span><button class="btn btn-small" onclick="showDetail('Boeing 777F Freighter')">Detail →</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="no-results" id="noResults" style="display: none;"><span>😔</span><h3>Pesawat tidak ditemukan</h3><p>Coba ubah filter pencarian Anda</p></div>
+        </div>
+    </section>
+
+    <section class="features" id="keunggulan">
+        <div class="container">
+            <div class="section-header"><span class="section-badge">💎 Keunggulan</span><h2>Kenapa Pilih AeroKita?</h2></div>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">📋</div><h3>Full Documentation</h3><p>Riwayat maintenance lengkap, logbook terjamin, sertifikasi FAA/EASA.</p></div>
+                <div class="feature-card"><div class="feature-icon">🔍</div><h3>Pre-Buy Inspection</h3><p>Tim inspeksi independen memastikan kondisi pesawat sebelum transaksi.</p></div>
+                <div class="feature-card"><div class="feature-icon">🌐</div><h3>Global Network</h3><p>Jaringan dealer di 30+ negara. Ferry flight arrangement included.</p></div>
+                <div class="feature-card"><div class="feature-icon">🤝</div><h3>Financing</h3><p>Kerjasama dengan lembaga keuangan aviation. Leasing & financing options.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready for Takeoff?</h2>
+                <p>Konsultasi dengan aviation specialist kami. From selection to delivery, we handle everything.</p>
+                <a href="#kontak" class="btn btn-primary btn-large">Schedule Consultation →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="kontak">
+        <div class="container">
+            <div class="section-header"><span class="section-badge">📞 Kontak</span><h2>Hubungi Kami</h2></div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item"><span class="contact-icon">📍</span><div><h4>Head Office</h4><p>Menara BCA Lt. 45, Jl. MH Thamrin, Jakarta</p></div></div>
+                    <div class="contact-item"><span class="contact-icon">📱</span><div><h4>Direct Line</h4><p>+62 21-5555-7777</p></div></div>
+                    <div class="contact-item"><span class="contact-icon">📧</span><div><h4>Email</h4><p>sales@aerokita.com</p></div></div>
+                    <div class="contact-item"><span class="contact-icon">🕐</span><div><h4>Office Hours</h4><p>Senin - Jumat, 09:00 - 18:00 WIB</p></div></div>
+                </div>
+                <form class="contact-form" onsubmit="submitForm(event)">
+                    <div class="form-row"><input type="text" placeholder="Nama / Perusahaan" required><input type="tel" placeholder="No. HP / WhatsApp" required></div>
+                    <input type="email" placeholder="Email" required>
+                    <select><option value="">Kebutuhan Anda...</option><option>Private Jet</option><option>Commercial Aircraft</option><option>Cargo Aircraft</option><option>Charter / Leasing</option><option>Lainnya</option></select>
+                    <textarea placeholder="Detail kebutuhan Anda..." rows="4"></textarea>
+                    <button type="submit" class="btn btn-primary btn-full">Kirim Inquiry 📨</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand"><span class="logo-text">✈️ Aero<span class="highlight">Kita</span></span><p>Indonesia's premier aircraft marketplace. Trusted by airlines and private owners worldwide.</p></div>
+                <div class="footer-links"><h4>Menu</h4><a href="#beranda">Beranda</a><a href="#katalog">Katalog</a><a href="#keunggulan">Keunggulan</a><a href="#kontak">Kontak</a></div>
+                <div class="footer-links"><h4>Legal</h4><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">FAQ</a></div>
+            </div>
+            <div class="footer-bottom"><p>© 2026 AeroKita. All rights reserved. Made with ❤️ by Yroo Bot 🤖</p></div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2 id="modalTitle"></h2>
+            <p id="modalBody"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
